@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nathan & Aria Study Review</title>
+    <meta
+      name="description"
+      content="A guided review site for the topics Nathan and Aria studied during the 2025-2026 school year."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">School Year 2025-2026</p>
+        <h1>Nathan & Aria<br />Study Review</h1>
+        <p class="hero-copy">
+          A focused way to revisit what each child studied, trace it back to teacher
+          emails, and run calm parent-led review sessions at home.
+        </p>
+        <div class="hero-stats" id="hero-stats"></div>
+      </header>
+
+      <main class="layout">
+        <aside class="control-panel">
+          <section class="panel">
+            <h2>Review Setup</h2>
+            <div class="segmented" id="child-tabs" aria-label="Choose child"></div>
+            <label class="field">
+              <span>Search topics</span>
+              <input id="search-input" type="search" placeholder="Try: immigration, ecosystems, art" />
+            </label>
+            <div class="field">
+              <span>Subjects</span>
+              <div class="chip-list" id="subject-filters"></div>
+            </div>
+            <label class="checkbox-row">
+              <input id="completed-toggle" type="checkbox" />
+              <span>Show completed topics too</span>
+            </label>
+          </section>
+
+          <section class="panel session-panel">
+            <h2>Next Review</h2>
+            <div id="next-review"></div>
+          </section>
+        </aside>
+
+        <section class="content">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Guided Topics</p>
+              <h2 id="content-title">Topics</h2>
+            </div>
+            <p class="summary" id="content-summary"></p>
+          </div>
+
+          <div class="topic-grid" id="topic-grid"></div>
+          <div class="empty-state hidden" id="empty-state">
+            No topics matched that filter. Try another subject or clear the search.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
