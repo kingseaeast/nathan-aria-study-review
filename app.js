@@ -1,4 +1,9 @@
 const storageKey = "study-review-progress-v1";
+const topicStatuses = {
+  NOT_STARTED: "not_started",
+  IN_PROGRESS: "in_progress",
+  REVIEWED: "reviewed"
+};
 const appState = {
   childId: window.STUDY_DATA.children[0].id,
   search: "",
@@ -9,10 +14,27 @@ const appState = {
 
 function loadProgress() {
   try {
-    return JSON.parse(window.localStorage.getItem(storageKey) || "{}");
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) || "{}");
+    return normalizeProgress(saved);
   } catch {
     return {};
   }
+}
+
+function normalizeProgress(progress) {
+  return Object.fromEntries(
+    Object.entries(progress).map(([topicId, value]) => {
+      if (value === true) {
+        return [topicId, topicStatuses.REVIEWED];
+      }
+
+      if (value === false || value == null) {
+        return [topicId, topicStatuses.NOT_STARTED];
+      }
+
+      return [topicId, value];
+    })
+  );
 }
 
 function saveProgress() {
@@ -23,12 +45,16 @@ function currentChild() {
   return window.STUDY_DATA.children.find((child) => child.id === appState.childId);
 }
 
-function topicDone(topicId) {
-  return Boolean(appState.progress[topicId]);
+function topicStatus(topicId) {
+  return appState.progress[topicId] || topicStatuses.NOT_STARTED;
 }
 
-function toggleTopic(topicId) {
-  appState.progress[topicId] = !appState.progress[topicId];
+function topicDone(topicId) {
+  return topicStatus(topicId) === topicStatuses.REVIEWED;
+}
+
+function setTopicStatus(topicId, status) {
+  appState.progress[topicId] = status;
   saveProgress();
   render();
 }
@@ -98,7 +124,9 @@ function renderHeroStats() {
   const container = document.getElementById("hero-stats");
   const children = window.STUDY_DATA.children;
   const totalTopics = children.reduce((sum, child) => sum + child.topics.length, 0);
-  const completed = Object.values(appState.progress).filter(Boolean).length;
+  const completed = Object.values(appState.progress).filter(
+    (status) => status === topicStatuses.REVIEWED
+  ).length;
   const subjects = new Set(children.flatMap((child) => child.topics.map((topic) => topic.subject)));
 
   container.innerHTML = `
@@ -163,6 +191,7 @@ function renderTopics(child) {
 
   topics.forEach((topic, index) => {
     const article = document.createElement("article");
+    const status = topicStatus(topic.id);
     article.className = `topic-card${topicDone(topic.id) ? " completed" : ""}`;
     article.id = topic.id;
     article.style.animationDelay = `${index * 50}ms`;
@@ -198,17 +227,30 @@ function renderTopics(child) {
         </ul>
       </div>
       <div class="card-actions">
-        <button class="btn btn-primary" data-complete="${topic.id}">
-          ${topicDone(topic.id) ? "Mark as not done" : "Mark reviewed"}
-        </button>
+        <label class="status-control">
+          <span>Status</span>
+          <select class="status-select" data-status="${topic.id}">
+            <option value="${topicStatuses.NOT_STARTED}"${
+              status === topicStatuses.NOT_STARTED ? " selected" : ""
+            }>Not started</option>
+            <option value="${topicStatuses.IN_PROGRESS}"${
+              status === topicStatuses.IN_PROGRESS ? " selected" : ""
+            }>In progress</option>
+            <option value="${topicStatuses.REVIEWED}"${
+              status === topicStatuses.REVIEWED ? " selected" : ""
+            }>Reviewed</option>
+          </select>
+        </label>
       </div>
     `;
 
     grid.appendChild(article);
   });
 
-  grid.querySelectorAll("[data-complete]").forEach((button) => {
-    button.addEventListener("click", () => toggleTopic(button.dataset.complete));
+  grid.querySelectorAll("[data-status]").forEach((select) => {
+    select.addEventListener("change", () => {
+      setTopicStatus(select.dataset.status, select.value);
+    });
   });
 }
 

@@ -338,6 +338,39 @@ input[type="search"] {
   margin-top: 4px;
 }
 
+.status-control {
+  display: grid;
+  gap: 8px;
+  min-width: 180px;
+}
+
+.status-control span {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #8a7054;
+}
+
+.status-select {
+  appearance: none;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 40px 12px 14px;
+  font: inherit;
+  color: var(--ink);
+  background:
+    linear-gradient(45deg, transparent 50%, var(--sage) 50%) calc(100% - 18px) calc(50% - 2px) / 8px 8px no-repeat,
+    linear-gradient(135deg, var(--sage) 50%, transparent 50%) calc(100% - 12px) calc(50% - 2px) / 8px 8px no-repeat,
+    rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+}
+
+.status-select:focus {
+  outline: 2px solid rgba(53, 92, 82, 0.22);
+  outline-offset: 2px;
+}
+
 .btn {
   appearance: none;
   border: 0;
