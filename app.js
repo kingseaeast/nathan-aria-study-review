@@ -1,4 +1,5 @@
-const storageKey = "study-review-progress-v1";
+// Bump the saved-progress namespace to intentionally reset all prior review states.
+const storageKey = "study-review-progress-v2";
 const topicStatuses = {
   NOT_STARTED: "not_started",
   IN_PROGRESS: "in_progress",
